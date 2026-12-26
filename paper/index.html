@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Battle of the Greats: paper fight</title>
-<meta name="claude:search" content="A playable one-on-one fighting game made of dark torn paper. Six figures from history fight in their own homes while a villain called the Narrator writes lines in ink that change the fight, and landing hits crosses them out. Story mode ends with a fight against him. Touch, keyboard and gamepad. Similar to Street Fighter.">
+<meta name="claude:search" content="A playable one-on-one fighting game made of dark torn paper. Figures from history fight in their own homes while a villain called the Narrator writes lines in ink that change the fight, and landing hits crosses them out. In the story you free them one by one and walk them home with Harriet Tubman. Has an opening film. Touch, keyboard and gamepad. Similar to Street Fighter.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 @font-face{font-family:Ink;src:url(botgink.woff2)}
@@ -9,17 +9,19 @@
 @font-face{font-family:Cap;src:url(botgcaption.woff2)}
 :root{color-scheme:dark;--night:#0f0815;--paper:#c4a878;--dark:#2a1216;--fire:#e9892c;--cream:#f5e9cf}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--night);color:var(--cream);font:17px/1.4 Cap,Georgia,serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--night) url(page.jpg?v=3) center/cover;color:var(--cream);font:17px/1.4 Cap,Georgia,serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #app{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{position:absolute;left:0;top:0;display:block}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .torn{background:var(--paper);color:var(--dark);clip-path:polygon(0 8%,9% 0,24% 6%,41% 1%,60% 7%,79% 0,100% 6%,98% 42%,100% 93%,83% 100%,66% 94%,45% 100%,22% 95%,2% 100%,1% 55%)}
 .torn:active,.torn.on{background:var(--fire);color:#1a0a08}
 .torn:focus-visible{background:#ecd6a8}
-#menu{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 14px 16px}
+#menu{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 14px 20px;margin-left:44%}
+.tall #menu{margin-left:0;justify-content:space-evenly;padding:8px 12px 10px;gap:8px}
 #menu p{margin:0;text-align:center;text-wrap:balance;text-shadow:0 2px 6px #000,0 0 14px #000;max-width:34em}
-#who{display:flex;gap:8px;max-width:100%;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:6px 4px}
-#who button{flex:none;width:clamp(84px,13vh,132px);position:relative;filter:brightness(.72) saturate(.8)}
+#who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:620px;padding:4px}
+.tall #who,.low #who{flex-wrap:nowrap;justify-content:safe center;max-width:100%;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
+#who{flex:none}#who button{flex:none;width:clamp(76px,12.4vh,128px);position:relative;filter:brightness(.72) saturate(.8)}
 #who img{display:block;width:100%;height:auto;clip-path:polygon(2% 3%,30% 0,64% 3%,98% 0,100% 40%,97% 72%,100% 98%,60% 100%,34% 97%,0 100%,3% 60%,0 30%)}
 #who b{display:block;font:15px/1.15 Title,Georgia,serif;margin-top:4px;text-shadow:0 1px 5px #000}
 #who .now{filter:none}#who .now::after{content:"";position:absolute;inset:auto 12% -4px;height:5px;background:var(--fire);clip-path:polygon(0 20%,30% 0,70% 30%,100% 0,97% 100%,50% 80%,3% 100%)}
@@ -29,24 +31,52 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #act button{min-width:132px;min-height:52px;font:21px/1.1 Title,Georgia,serif;padding:8px 18px}#act .sm{font-size:16px;min-width:110px}
 #lvl button{min-width:88px;min-height:44px;padding:4px 12px;opacity:.86}
 #lvl .on{opacity:1}
+.tall #keys,.low #keys{display:none}.tall #who button{width:72px}.tall #menu{gap:5px}.tall #act button{min-width:118px;min-height:50px;font-size:20px;padding:8px 14px}.tall #act.three button{min-width:96px;font-size:17px;padding:8px 10px}
+.tall #act #see,.low #act #see{background:none;color:var(--cream);clip-path:none;text-decoration:underline;text-underline-offset:4px;font:16px/1 Cap,Georgia,serif;min-height:44px}.tall #act #see{flex-basis:100%;min-height:36px;padding:0;order:9}.tall #act{gap:8px 10px}
 #pad{position:absolute;display:none;touch-action:none}
-#stick{position:absolute;border-radius:50%;background:#2b1a34aa;border:3px solid #c4a87877;touch-action:none}
-#nub{position:absolute;width:44%;height:44%;left:28%;top:28%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:var(--paper);pointer-events:none}
-.b{position:absolute;touch-action:none;font:15px/1 Title,Georgia,serif;display:grid;place-items:center;text-align:center}
-.b.full{background:#8a4ad8;color:#fff}
+#stick{position:absolute;border-radius:50%;background:radial-gradient(#3a2446,#1c0f26 70%);border:3px solid #c4a87877;box-shadow:0 5px 14px #000a,inset 0 4px 14px #000a;touch-action:none}
+#nub{position:absolute;width:46%;height:46%;left:27%;top:27%;pointer-events:none;filter:drop-shadow(0 5px 5px #000a)}#nub::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 38% 32%,#ecd6a8,var(--paper) 60%,#a08458);clip-path:polygon(50% 0,68% 5%,86% 15%,95% 33%,100% 52%,94% 71%,83% 88%,64% 96%,46% 100%,28% 94%,12% 83%,4% 65%,0 46%,7% 28%,19% 12%,34% 4%)}
+.b{position:absolute;touch-action:none;font:15px/1 Title,Georgia,serif;color:var(--dark);filter:drop-shadow(0 5px 4px #000b)}
+.b::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#e2caa0,var(--paper) 45%,#a98c5e);clip-path:polygon(0 8%,9% 0,24% 6%,41% 1%,60% 7%,79% 0,100% 6%,98% 42%,100% 93%,83% 100%,66% 94%,45% 100%,22% 95%,2% 100%,1% 55%)}
+.b img{position:absolute;left:50%;top:-16%;height:86%;transform:translateX(-50%);pointer-events:none}.b span{position:absolute;left:0;right:0;bottom:9%;text-align:center}
+.b.on::before{background:var(--fire)}.b.on{transform:translateY(3px)}
+.b.full::before{background:linear-gradient(170deg,#ffe6a8,#ffb040 50%,#e9892c)}.b.full{animation:full 1s infinite alternate}
+@keyframes full{to{filter:drop-shadow(0 0 14px #ffb040)}}
+#vs,#cinema{position:absolute;inset:0;overflow:hidden;background:#0b0510;z-index:3}
+#vs .s{position:absolute;left:-4%;right:-4%;height:52%;overflow:hidden}
+#vsa{top:1.5%;clip-path:polygon(0 0,100% 0,100% 78%,88% 82%,76% 84%,63% 87%,50% 89%,37% 93%,24% 95%,11% 98%,0 100%)}#vsb{bottom:1.5%;clip-path:polygon(0 22%,12% 19%,25% 15%,38% 13%,51% 9%,64% 7%,77% 4%,89% 2%,100% 0,100% 100%,0 100%)}
+#vs img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:52% 40%}#vsb img{transform:scaleX(-1)}
+#vs .s b{position:absolute;font:clamp(26px,5vmin,54px)/1 Title,Georgia,serif;text-shadow:0 3px 8px #000,0 0 22px #000;bottom:26%;left:8%}#vsb b{left:auto!important;right:8%;bottom:12%!important}
+#vs p{position:absolute;margin:0;max-width:min(78%,30em);background:var(--paper);color:var(--dark);padding:12px 24px 10px;clip-path:polygon(0 6%,12% 0,30% 5%,52% 1%,74% 6%,100% 0,99% 50%,100% 95%,80% 100%,58% 95%,34% 100%,14% 95%,1% 100%);font:clamp(20px,3.4vmin,34px)/1.2 Ink,Georgia,serif;opacity:0}
+#vs #qa{right:4%;top:24%;max-width:38%}#vs #qb{left:4%;bottom:25%;max-width:38%}.tall #vs #qa{right:4%;top:38%;max-width:86%}.tall #vs #qb{left:4%;bottom:auto;top:52%;max-width:86%}.tall #vsa b{bottom:auto;top:7%;left:7%}.tall #vsb b{bottom:15%!important}
+#vs p small,#rq small{display:block;font:15px/1.3 Cap,Georgia,serif;opacity:.82;margin-top:3px}
+#vs s{position:relative;text-decoration:none}#vs s::after{content:"";position:absolute;left:-3%;top:52%;height:.2em;width:0;background:#2c1044;border-radius:.1em;transform:rotate(-1.5deg)}#vs i{font-style:normal;color:#6a2ab0;opacity:0}
+#vs small.tip{position:absolute;left:0;right:0;bottom:8px;padding:0 10px;text-align:center;font-size:15px;text-shadow:0 1px 4px #000}#vsbar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--fire)}
+#vs.go #vsa{animation:inl .5s cubic-bezier(.2,.9,.3,1) both}#vs.go #vsb{animation:inr .5s .12s cubic-bezier(.2,.9,.3,1) both}#vs.go p{animation:up .4s .5s both}#vs.go #qb{animation-delay:1s}#vs.go s::after{animation:cross .35s 1.6s both}#vs.go i{animation:show .4s 2s both}#vs.go #vsa img{animation:pan 7s linear both}#vs.go #vsb img{animation:pan2 7s linear both}
+@keyframes inl{from{transform:translateX(-105%)}}@keyframes inr{from{transform:translateX(105%)}}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1}}@keyframes cross{to{width:106%}}@keyframes show{to{opacity:1}}@keyframes pan{to{transform:scale(1.09) translateX(1.5%)}}@keyframes pan2{to{transform:scaleX(-1) scale(1.09) translateX(1.5%)}}
+#road{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:64px 14px 16px;touch-action:none}.tall #road{justify-content:space-evenly;padding:8px 14px 14px}
+#rb{margin-top:auto;display:flex;gap:12px;align-items:center}.tall #rb{margin-top:0;flex-direction:column}
+#rq{margin:0;background:var(--paper);color:var(--dark);padding:12px 26px 10px;text-align:center;max-width:min(92%,34em);clip-path:polygon(0 6%,12% 0,30% 5%,52% 1%,74% 6%,100% 0,99% 50%,100% 95%,80% 100%,58% 95%,34% 100%,14% 95%,1% 100%);font:clamp(21px,3.4vmin,32px)/1.2 Ink,Georgia,serif}
+#rt{margin:0;text-align:center;text-wrap:balance;max-width:34em;text-shadow:0 2px 6px #000,0 0 14px #000}#rt:empty{display:none}
+#road.done{padding-top:26vh}.tall #road.done{padding-top:8px}
+#rgo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#rgo button,#lift{min-width:150px;min-height:54px;font:21px/1.1 Title,Georgia,serif;padding:8px 20px}#rgo .sm,#rskip{font-size:16px;min-width:110px}#rskip{min-height:44px;opacity:.85;text-shadow:0 1px 4px #000}
+.tall #rgo .sm{background:none;color:var(--cream);clip-path:none;text-decoration:underline;text-underline-offset:4px;font:16px/1 Cap,Georgia,serif;min-height:40px;flex-basis:100%}
+.tall #lift{min-width:230px;min-height:84px;font-size:26px}.tall #rq{font-size:20px;padding:10px 22px 8px}.tall #road{gap:6px}.tall #rb{gap:4px}
+#film{width:100%;height:100%;object-fit:contain;background:#000}#skip{position:absolute;right:12px;bottom:12px;min-width:96px;min-height:48px;font:18px/1 Title,Georgia,serif;padding:6px 16px;opacity:.9}
 #top{position:absolute;right:6px;top:6px;display:flex;gap:6px}
 #top a{color:inherit;align-self:center;padding:10px 8px;font-size:15px;text-shadow:0 1px 4px #000}
 #top button{min-width:62px;height:44px;font-size:15px;text-shadow:0 1px 4px #000;opacity:.85}
 #load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--night)}
 #load h1{font:34px/1.05 Title,Georgia,serif;margin:0}
 #bar{width:240px;height:16px;background:#2b1a34;margin:auto}#bar i{display:block;height:100%;width:0;background:var(--fire)}
-@media (max-height:480px) and (orientation:landscape){#menu{flex-flow:row wrap;justify-content:center;align-content:flex-end;gap:6px 14px;padding-bottom:8px}#say,#who{width:100%;max-width:none}#who{justify-content:safe center}#say{font-size:15px}#keys{display:none}#act button{min-height:46px;font-size:18px;min-width:104px}#act .sm{font-size:15px;min-width:96px}#lvl button{min-width:74px}}
+@media (max-height:480px) and (orientation:landscape){#menu{gap:6px;padding:0 10px 8px;margin-left:40%}#say{font-size:15px}#keys{display:none}#who{gap:6px 8px}#who button{width:54px}#who b{font-size:11px}#act,#lvl{gap:8px}#act button{min-height:44px;font-size:17px;min-width:90px;padding:6px 12px}#act .sm{font-size:15px;min-width:90px}#lvl button{min-width:74px}#rq{font-size:19px;padding:7px 22px 6px}#rq small{font-size:13px}#rt{font-size:15px}#road{gap:6px;padding:40px 14px 8px}#lift{min-height:46px}}
+@media (prefers-reduced-motion:reduce){#vs *{animation-duration:.01s!important}}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="app">
  <canvas id="c"></canvas>
  <div id="pad"><div id="stick"><div id="nub"></div></div>
-  <button class="b torn" data-k="punch">Punch</button><button class="b torn" data-k="kick">Kick</button><button class="b torn" data-k="slash">Slash</button><button class="b torn" data-k="power">Power</button><button class="b torn" data-k="block">Block</button></div>
+  <button class="b" data-k="punch"><img src="ic_punch.webp?v=3" alt=""><span>Punch</span></button><button class="b" data-k="kick"><img src="ic_kick.webp?v=3" alt=""><span>Kick</span></button><button class="b" data-k="slash"><img src="ic_slash.webp?v=3" alt=""><span>Slash</span></button><button class="b" data-k="power"><img src="ic_power.webp?v=3" alt=""><span>Power</span></button><button class="b" data-k="block"><img src="ic_block.webp?v=3" alt=""><span>Block</span></button></div>
  <div id="menu" hidden>
   <p id="say"></p>
   <div id="who"></div>
@@ -55,9 +85,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <p id="keys"></p>
  </div>
  <div id="top"><a id="home" href="../">Main game</a><button id="snd">Sound on</button><button id="pause" hidden>Pause</button></div>
+ <div id="road" hidden><p id="rq"></p><p id="rt"></p><div id="rb"><button class="torn" id="lift">Lift the lantern</button><div id="rgo" hidden></div><button id="rskip">Skip the walk</button></div></div>
+ <div id="vs" hidden><div class="s" id="vsa"><img alt=""><b></b></div><div class="s" id="vsb"><img alt=""><b></b></div><p id="qa"></p><p id="qb"></p><small class="tip"></small><i id="vsbar"></i></div>
+ <div id="cinema" hidden><video id="film" playsinline preload="none"></video><button class="torn" id="skip">Skip</button></div>
  <div id="load"><h1>Battle of the Greats</h1><div id="bar"><i></i></div><span id="lt">Loading the paper</span></div>
 </div>
-<script src="atlas.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="game.js?v=2"></script>
+<script src="atlas.js?v=3"></script>
+<script src="sound.js?v=3"></script>
+<script src="game.js?v=3"></script>
 </body></html>

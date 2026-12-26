@@ -12,7 +12,7 @@ The PC and Android version, built in Godot 4.8, is on the [`godot` branch](https
 
 **Play now:** https://marissameowknits.github.io/battle-of-the-greats/paper/
 
-A second, smaller game in the `paper` folder, drawn entirely as torn paper. Six fighters, each with their own stage, power and full power. Story mode frees the other five and ends with the Narrator, who writes lines in ink during the fight. Three hits cross a line out before it comes true. It plays with touch, keyboard or gamepad and needs no build step.
+A second, smaller game in the `paper` folder, drawn entirely as torn paper. It opens with a short film about the Narrator, who controls everyone in history with ink. Six fighters each have their own stage, power and full power. In the story you free the others one at a time and walk them home with Harriet Tubman, burning the ink hands that reach out of the road, then fight the Narrator. Finishing it unlocks Harriet as a fighter. He writes lines in ink during each fight, and three hits cross a line out before it comes true. The lines shown before a fight are real sayings with their sources, except the ones he has edited. It plays with touch, keyboard or gamepad and needs no build step.
 
 ## Play it on your computer
 
