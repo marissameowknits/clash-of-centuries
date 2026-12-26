@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Battle of the Greats: paper fight</title>
+<meta name="claude:search" content="A playable one-on-one fighting game made of dark torn paper. Six figures from history fight in their own homes while a villain called the Narrator writes lines in ink that change the fight, and landing hits crosses them out. Story mode ends with a fight against him. Touch, keyboard and gamepad. Similar to Street Fighter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Ink;src:url(botgink.woff2)}
+@font-face{font-family:Title;src:url(botgtitle.woff2)}
+@font-face{font-family:Cap;src:url(botgcaption.woff2)}
+:root{color-scheme:dark;--night:#0f0815;--paper:#c4a878;--dark:#2a1216;--fire:#e9892c;--cream:#f5e9cf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:var(--cream);font:17px/1.4 Cap,Georgia,serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{position:absolute;left:0;top:0;display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.torn{background:var(--paper);color:var(--dark);clip-path:polygon(0 8%,9% 0,24% 6%,41% 1%,60% 7%,79% 0,100% 6%,98% 42%,100% 93%,83% 100%,66% 94%,45% 100%,22% 95%,2% 100%,1% 55%)}
+.torn:active,.torn.on{background:var(--fire);color:#1a0a08}
+.torn:focus-visible{background:#ecd6a8}
+#menu{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 14px 16px}
+#menu p{margin:0;text-align:center;text-wrap:balance;text-shadow:0 2px 6px #000,0 0 14px #000;max-width:34em}
+#who{display:flex;gap:8px;max-width:100%;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:6px 4px}
+#who button{flex:none;width:clamp(84px,13vh,132px);position:relative;filter:brightness(.72) saturate(.8)}
+#who img{display:block;width:100%;height:auto;clip-path:polygon(2% 3%,30% 0,64% 3%,98% 0,100% 40%,97% 72%,100% 98%,60% 100%,34% 97%,0 100%,3% 60%,0 30%)}
+#who b{display:block;font:15px/1.15 Title,Georgia,serif;margin-top:4px;text-shadow:0 1px 5px #000}
+#who .now{filter:none}#who .now::after{content:"";position:absolute;inset:auto 12% -4px;height:5px;background:var(--fire);clip-path:polygon(0 20%,30% 0,70% 30%,100% 0,97% 100%,50% 80%,3% 100%)}
+#who button:focus-visible{outline:3px solid var(--fire)}
+#who.wall button{filter:none;cursor:default}#who.wall .gone{filter:brightness(.16) saturate(0)}#who.wall .now{filter:brightness(.6) sepia(1) hue-rotate(220deg) saturate(2.4)}
+#act,#lvl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#act button{min-width:132px;min-height:52px;font:21px/1.1 Title,Georgia,serif;padding:8px 18px}#act .sm{font-size:16px;min-width:110px}
+#lvl button{min-width:88px;min-height:44px;padding:4px 12px;opacity:.86}
+#lvl .on{opacity:1}
+#pad{position:absolute;display:none;touch-action:none}
+#stick{position:absolute;border-radius:50%;background:#2b1a34aa;border:3px solid #c4a87877;touch-action:none}
+#nub{position:absolute;width:44%;height:44%;left:28%;top:28%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:var(--paper);pointer-events:none}
+.b{position:absolute;touch-action:none;font:15px/1 Title,Georgia,serif;display:grid;place-items:center;text-align:center}
+.b.full{background:#8a4ad8;color:#fff}
+#top{position:absolute;right:6px;top:6px;display:flex;gap:6px}
+#top a{color:inherit;align-self:center;padding:10px 8px;font-size:15px;text-shadow:0 1px 4px #000}
+#top button{min-width:62px;height:44px;font-size:15px;text-shadow:0 1px 4px #000;opacity:.85}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--night)}
+#load h1{font:34px/1.05 Title,Georgia,serif;margin:0}
+#bar{width:240px;height:16px;background:#2b1a34;margin:auto}#bar i{display:block;height:100%;width:0;background:var(--fire)}
+@media (max-height:480px) and (orientation:landscape){#menu{flex-flow:row wrap;justify-content:center;align-content:flex-end;gap:6px 14px;padding-bottom:8px}#say,#who{width:100%;max-width:none}#who{justify-content:safe center}#say{font-size:15px}#keys{display:none}#act button{min-height:46px;font-size:18px;min-width:104px}#act .sm{font-size:15px;min-width:96px}#lvl button{min-width:74px}}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="app">
+ <canvas id="c"></canvas>
+ <div id="pad"><div id="stick"><div id="nub"></div></div>
+  <button class="b torn" data-k="punch">Punch</button><button class="b torn" data-k="kick">Kick</button><button class="b torn" data-k="slash">Slash</button><button class="b torn" data-k="power">Power</button><button class="b torn" data-k="block">Block</button></div>
+ <div id="menu" hidden>
+  <p id="say"></p>
+  <div id="who"></div>
+  <div id="act"></div>
+  <div id="lvl"><button class="torn" data-l="0">Easy</button><button class="torn on" data-l="1">Normal</button><button class="torn" data-l="2">Hard</button></div>
+  <p id="keys"></p>
+ </div>
+ <div id="top"><a id="home" href="../">Main game</a><button id="snd">Sound on</button><button id="pause" hidden>Pause</button></div>
+ <div id="load"><h1>Battle of the Greats</h1><div id="bar"><i></i></div><span id="lt">Loading the paper</span></div>
+</div>
+<script src="atlas.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

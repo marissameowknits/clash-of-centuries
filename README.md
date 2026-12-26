@@ -8,6 +8,12 @@ A 3D fighting game that runs in the browser. Fifty-four people from history, fro
 
 The PC and Android version, built in Godot 4.8, is on the [`godot` branch](https://github.com/marissameowknits/battle-of-the-greats/tree/godot).
 
+## The paper fight
+
+**Play now:** https://marissameowknits.github.io/battle-of-the-greats/paper/
+
+A second, smaller game in the `paper` folder, drawn entirely as torn paper. Six fighters, each with their own stage, power and full power. Story mode frees the other five and ends with the Narrator, who writes lines in ink during the fight. Three hits cross a line out before it comes true. It plays with touch, keyboard or gamepad and needs no build step.
+
 ## Play it on your computer
 
 The game loads its own files, so it needs a small local web server. Double-clicking `index.html` will not work.
